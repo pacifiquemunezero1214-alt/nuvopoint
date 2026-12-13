@@ -1,0 +1,294 @@
+
+{% extends "base.html" %}
+
+{% block title %}General Knowledge | Nuvopoint{% endblock %}
+
+{% block content %}
+<style>
+.gk-wrapper {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.gk-card {
+    background: white;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(40, 40, 90, 0.08);
+}
+
+.gk-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.gk-heading h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+    color: #29234b;
+}
+
+.gk-heading p {
+    color: #777;
+}
+
+.gk-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.gk-stat {
+    flex: 1;
+    background: #f3f0ff;
+    border-radius: 14px;
+    padding: 13px;
+    text-align: center;
+}
+
+.gk-stat strong {
+    display: block;
+    font-size: 21px;
+    color: #6546e8;
+}
+
+.gk-stat span {
+    font-size: 12px;
+    color: #666;
+}
+
+.gk-progress {
+    height: 9px;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.gk-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #6546e8, #2878f0);
+    border-radius: 20px;
+}
+
+.gk-question {
+    font-size: 23px;
+    font-weight: 800;
+    padding: 25px 18px;
+    background: #f8f7ff;
+    border-radius: 17px;
+    margin-bottom: 22px;
+    color: #29234b;
+    line-height: 1.5;
+}
+
+.gk-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    border: 1px solid #e5e5ed;
+    border-radius: 13px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.gk-option:hover {
+    border-color: #6546e8;
+    background: #f8f6ff;
+}
+
+.gk-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #6546e8;
+}
+
+.gk-option strong {
+    color: #6546e8;
+}
+
+.gk-submit,
+.gk-next {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(90deg, #6546e8, #2878f0);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+.gk-feedback {
+    padding: 17px;
+    border-radius: 13px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.gk-correct {
+    background: #e9f9f0;
+    color: #147a43;
+}
+
+.gk-wrong {
+    background: #fff0f0;
+    color: #b42318;
+}
+
+.gk-complete {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.gk-complete h2 {
+    color: #6546e8;
+    font-size: 27px;
+}
+
+.gk-explanation {
+    color: #555;
+    margin-top: 10px;
+}
+
+@media(max-width: 480px) {
+    .gk-wrapper {
+        padding: 12px;
+    }
+
+    .gk-card {
+        padding: 18px;
+    }
+
+    .gk-question {
+        font-size: 20px;
+    }
+
+    .gk-stats {
+        gap: 6px;
+    }
+}
+</style>
+
+<div class="gk-wrapper">
+    <div class="gk-card">
+
+        <div class="gk-heading">
+            <h1>🧠 General Knowledge</h1>
+            <p>Learn useful facts and improve your knowledge every day!</p>
+        </div>
+
+        <div class="gk-stats">
+            <div class="gk-stat">
+                <strong>{{ daily_points }}</strong>
+                <span>Points earned today</span>
+            </div>
+
+            <div class="gk-stat">
+                <strong>10</strong>
+                <span>Daily questions</span>
+            </div>
+
+            <div class="gk-stat">
+                <strong>+3</strong>
+                <span>Per correct answer</span>
+            </div>
+        </div>
+
+        {% if completed %}
+
+            <div class="gk-complete">
+                <h2>🎉 Challenge Completed!</h2>
+                <p>You have answered all {{ total_questions }} questions for today.</p>
+                <p>Come back tomorrow for ten new questions!</p>
+
+                <a href="{{ url_for('dashboard') }}" class="gk-next">
+                    Back to Dashboard
+                </a>
+            </div>
+
+        {% elif answered %}
+
+            <div class="gk-progress">
+                <div class="gk-progress-bar"
+                     style="width: {{ (question_number / total_questions * 100)|int }}%;">
+                </div>
+            </div>
+
+            <p><strong>Question {{ question_number }} of {{ total_questions }}</strong></p>
+
+            <div class="gk-question">
+                {{ question.question_text }}
+            </div>
+
+            <div class="gk-feedback {{ 'gk-correct' if is_correct else 'gk-wrong' }}">
+                <strong>{{ 'Correct!' if is_correct else 'Not quite!' }}</strong>
+
+                <p>{{ feedback_message }}</p>
+
+                {% if question.explanation %}
+                    <p class="gk-explanation">{{ question.explanation }}</p>
+                {% endif %}
+
+                {% if points_awarded > 0 %}
+                    <strong>+{{ points_awarded }} points earned!</strong>
+                {% endif %}
+            </div>
+
+            <a href="{{ next_url }}" class="gk-next">
+                Continue to Next Question →
+            </a>
+
+        {% else %}
+
+            <div class="gk-progress">
+                <div class="gk-progress-bar"
+                     style="width: {{ ((question_number - 1) / total_questions * 100)|int }}%;">
+                </div>
+            </div>
+
+            <p><strong>Question {{ question_number }} of {{ total_questions }}</strong></p>
+
+            <div class="gk-question">
+                {{ question.question_text }}
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('submit_general_knowledge_answer', assignment_id=assignment.id) }}">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                {% for letter in ['A', 'B', 'C', 'D'] %}
+                    <label class="gk-option">
+                        <input type="radio"
+                               name="selected_option"
+                               value="{{ letter }}"
+                               required>
+
+                        <strong>{{ letter }}.</strong>
+
+                        <span>
+                            {{ question['option_' ~ letter|lower] }}
+                        </span>
+                    </label>
+                {% endfor %}
+
+                <button type="submit" class="gk-submit">
+                    Submit Answer
+                </button>
+            </form>
+
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

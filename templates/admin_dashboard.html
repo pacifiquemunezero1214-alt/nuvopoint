@@ -1,0 +1,98 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Nuvopoint{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:1200px; margin:30px auto; padding:20px;">
+
+    <h1>Admin Dashboard</h1>
+    <p>Manage registered users and withdrawal requests.</p>
+
+    <div style="background:#f1f5ff; padding:20px; border-radius:12px; margin:20px 0;">
+        <h3>Pending Withdrawal Requests</h3>
+        <h2>{{ pending_count }}</h2>
+    </div>
+
+    <h2>Registered Users ({{ users|length }})</h2>
+
+    <div style="overflow-x:auto; margin-bottom:40px;">
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr>
+                    <th style="padding:10px; text-align:left;">Name</th>
+                    <th style="padding:10px; text-align:left;">Email</th>
+                    <th style="padding:10px; text-align:left;">Phone</th>
+                    <th style="padding:10px; text-align:left;">Country</th>
+                    <th style="padding:10px; text-align:left;">Registration Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr style="border-top:1px solid #ddd;">
+                    <td style="padding:10px;">{{ user.full_name }}</td>
+                    <td style="padding:10px;">{{ user.email }}</td>
+                    <td style="padding:10px;">{{ user.phone }}</td>
+                    <td style="padding:10px;">{{ user.country }}</td>
+                    <td style="padding:10px;">{{ user.created_at.strftime('%Y-%m-%d %H:%M') if user.created_at else 'N/A' }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="padding:15px;">No registered users found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Withdrawal Requests ({{ withdrawals|length }})</h2>
+
+    {% for item in withdrawals %}
+    <div style="border:1px solid #ddd; border-radius:12px; padding:20px; margin:15px 0;">
+
+        <h3>Request #{{ item.id }}</h3>
+
+        <p><strong>User:</strong> {{ item.user.full_name }}</p>
+        <p><strong>Email:</strong> {{ item.user.email }}</p>
+        <p><strong>Phone:</strong> {{ item.user.phone }}</p>
+        <p><strong>Points Requested:</strong> {{ "{:,}".format(item.points_requested) }}</p>
+        <p><strong>Amount:</strong> ${{ "%.2f"|format(item.amount_usd) }}</p>
+        <p><strong>Payment Method:</strong> {{ item.payment_method }}</p>
+        <p><strong>Payment Details:</strong> {{ item.payment_details }}</p>
+        <p><strong>Date:</strong> {{ item.created_at.strftime('%Y-%m-%d %H:%M') if item.created_at else 'N/A' }}</p>
+        <p><strong>Status:</strong> {{ item.status|upper }}</p>
+
+        {% if item.status == "pending" %}
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:15px;">
+
+            <form method="POST"
+                  action="{{ url_for('admin_withdrawal_action', withdrawal_id=item.id, action='approve') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit"
+                        onclick="return confirm('Approve this withdrawal request?')"
+                        style="background:#16834a; color:white; border:0; padding:10px 18px; border-radius:7px; cursor:pointer;">
+                    Approve
+                </button>
+            </form>
+
+            <form method="POST"
+                  action="{{ url_for('admin_withdrawal_action', withdrawal_id=item.id, action='reject') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit"
+                        onclick="return confirm('Reject this request and refund the user's points?')"
+                        style="background:#c62828; color:white; border:0; padding:10px 18px; border-radius:7px; cursor:pointer;">
+                    Reject
+                </button>
+            </form>
+
+        </div>
+        {% endif %}
+
+    </div>
+    {% else %}
+    <p>No withdrawal requests found.</p>
+    {% endfor %}
+
+</div>
+{% endblock %}
+```

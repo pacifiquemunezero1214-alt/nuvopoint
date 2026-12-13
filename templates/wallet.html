@@ -1,0 +1,214 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Wallet | Nuvopoint{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<section class="member-page wallet-page">
+
+    <div class="member-hero wallet-hero">
+        <span class="member-eyebrow">YOUR REWARDS</span>
+        <h1>My Wallet</h1>
+        <p>Manage your points, request withdrawals and track your rewards.</p>
+    </div>
+
+    <!-- WALLET BALANCE -->
+    <div class="wallet-grid">
+
+        <div class="wallet-card">
+            <span>Available Points</span>
+            <h2>{{ "{:,}".format(wallet.points_balance) }}</h2>
+            <p>Your current withdrawable balance</p>
+        </div>
+
+        <div class="wallet-card">
+            <span>Pending Withdrawals</span>
+            <h2>{{ pending_withdrawals }}</h2>
+            <p>Requests awaiting review</p>
+        </div>
+
+    </div>
+
+    <!-- CONVERSION INFORMATION -->
+    <div class="wallet-notice">
+        <span>💰</span>
+        <div>
+            <strong>Points conversion</strong>
+            <p>1,000 points = $1.00</p>
+            <p>Minimum withdrawal: 5,000 points ($5.00).</p>
+        </div>
+    </div>
+
+    <!-- WITHDRAWAL FORM -->
+    <div class="member-info-card withdrawal-card">
+
+        <h2>Request a Withdrawal</h2>
+        <p>Select your preferred payment method and enter your payment account details.</p>
+
+        <form method="POST" action="{{ url_for('wallet') }}">
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.points.label }}
+
+                {{ form.points(
+                    class="form-control",
+                    min="5000",
+                    step="1",
+                    placeholder="Enter points (minimum 5000)"
+                ) }}
+
+                {% for error in form.points.errors %}
+                    <small class="form-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.payment_method.label }}
+
+                {{ form.payment_method(class="form-control") }}
+
+                {% for error in form.payment_method.errors %}
+                    <small class="form-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.payment_details.label }}
+
+                {{ form.payment_details(
+                    class="form-control",
+                    placeholder="Enter your Mobile Money number, bank account or PayPal email"
+                ) }}
+
+                {% for error in form.payment_details.errors %}
+                    <small class="form-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="withdrawal-security-note">
+                <strong>Security notice</strong>
+                <p>Never enter your PIN, password or OTP. Only provide the payment account information needed to receive your withdrawal.</p>
+            </div>
+
+            {% if wallet.points_balance >= 5000 %}
+
+    {{ form.submit(class="primary-button withdrawal-submit") }}
+
+{% else %}
+
+    <button type="button" class="primary-button withdrawal-submit" disabled>
+        Minimum 5,000 Points Required
+    </button>
+
+    <p class="form-error">
+        You need {{ "{:,}".format(5000 - wallet.points_balance) }}
+        more points before you can withdraw.
+    </p>
+
+{% endif %}
+
+        </form>
+
+    </div>
+
+    <!-- WITHDRAWAL HISTORY -->
+    <div class="member-info-card withdrawal-history">
+
+        <h2>Withdrawal History</h2>
+        <p>Review your previous withdrawal requests.</p>
+
+        {% if withdrawals %}
+
+            <div class="withdrawal-list">
+
+                {% for item in withdrawals %}
+
+                    <div class="withdrawal-item">
+
+                        <div class="withdrawal-item-top">
+                            <strong>
+                                {{ "{:,}".format(item.points_requested) }} points
+                            </strong>
+
+                            <span class="withdrawal-status status-{{ item.status }}">
+                                {{ item.status|capitalize }}
+                            </span>
+                        </div>
+
+                        <p class="withdrawal-amount">
+                            ${{ "%.2f"|format(item.amount_usd) }}
+                        </p>
+
+                        <p>
+                            Payment method:
+                            {{ item.payment_method.replace("_", " ")|title }}
+                        </p>
+
+                        <small>
+                            Requested:
+                            {{ item.created_at.strftime("%d %b %Y, %H:%M") }}
+                        </small>
+
+                        {% if item.admin_note %}
+                            <p class="withdrawal-admin-note">
+                                Admin note: {{ item.admin_note }}
+                            </p>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state compact">
+                <div class="empty-state-icon">💳</div>
+                <p>You have not made any withdrawal requests yet.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- PAYMENT INFORMATION -->
+    <div class="member-info-card">
+        <h3>Available Payment Methods</h3>
+
+        <div class="payment-method-list">
+            <div class="payment-method-item">
+                <span>📱</span>
+                <div>
+                    <strong>Mobile Money</strong>
+                    <p>Receive payments through supported mobile money services.</p>
+                </div>
+            </div>
+
+            <div class="payment-method-item">
+                <span>🏦</span>
+                <div>
+                    <strong>Bank Transfer</strong>
+                    <p>Receive payments through an eligible bank account.</p>
+                </div>
+            </div>
+
+            <div class="payment-method-item">
+                <span>🌐</span>
+                <div>
+                    <strong>PayPal</strong>
+                    <p>Available where PayPal receiving services are supported.</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="wallet-disclaimer">
+            Withdrawal requests are subject to review and payment availability.
+            Submitting a request does not mean payment has been completed.
+        </p>
+    </div>
+
+</section>
+{% endblock %}

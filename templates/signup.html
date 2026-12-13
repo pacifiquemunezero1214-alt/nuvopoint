@@ -1,0 +1,79 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Account | Nuvopoint{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <div class="auth-heading">
+            <span class="eyebrow">JOIN NUVOPOINT</span>
+            <h1>Create your account</h1>
+            <p>Start exploring activities and challenges.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('signup') }}">
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.full_name.label }}
+                {{ form.full_name(class="form-control", placeholder="Your full name") }}
+                {% for error in form.full_name.errors %}
+                    <small class="form-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.email.label }}
+                {{ form.email(class="form-control", placeholder="example@email.com") }}
+                {% for error in form.email.errors %}
+                    <small class="form-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.phone.label }}
+                {{ form.phone(class="form-control", placeholder="+250 7XX XXX XXX") }}
+                {% for error in form.phone.errors %}
+                    <small class="form-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.country.label }}
+                {{ form.country(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.password.label }}
+                {{ form.password(class="form-control", placeholder="At least 8 characters") }}
+                {% for error in form.password.errors %}
+                    <small class="form-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.confirm_password.label }}
+                {{ form.confirm_password(class="form-control", placeholder="Repeat your password") }}
+                {% for error in form.confirm_password.errors %}
+                    <small class="form-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            {{ form.submit(class="btn btn-primary auth-submit") }}
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Log in</a>
+        </p>
+
+        <p class="auth-legal">
+            By creating an account, you agree to our
+            <a href="{{ url_for('terms') }}">Terms</a> and
+            <a href="{{ url_for('privacy_policy') }}">Privacy Policy</a>.
+        </p>
+    </div>
+</section>
+{% endblock %}

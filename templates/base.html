@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en"><link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nuvopoint">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Nuvopoint - Earn Points. Unlock Rewards.{% endblock %}</title>
+    <meta name="description" content="{% block description %}Discover quizzes, learning challenges and rewarding activities with Nuvopoint.{% endblock %}">
+    <meta name="theme-color" content="#6546e8">
+    <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
+
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+<header class="site-header">
+    <a href="{{ url_for('home') }}" class="brand">
+        <span class="brand-icon">N</span>
+        <span>NUVO<span class="brand-accent">POINT</span></span>
+    </a>
+
+    <nav class="top-nav">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('faq') }}">FAQ</a>
+
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+{% if current_user.is_admin %}
+    <a href="{{ url_for('admin_dashboard') }}"
+       class="{% if request.endpoint in ['admin_dashboard', 'admin_withdrawal_action'] %}active{% endif %}">
+        Admin Panel
+    </a>
+{% endif %}
+            <a href="{{ url_for('daily_quiz') }}"
+               class="{% if request.endpoint == 'daily_quiz' or request.endpoint == 'submit_daily_quiz_answer' %}active{% endif %}">
+                Daily Quiz
+            </a>
+            <a href="{{ url_for('logout') }}">Log out</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Log in</a>
+            <a href="{{ url_for('signup') }}" class="nav-button">Join now</a>
+        {% endif %}
+    </nav>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="footer-brand">
+        <span class="brand-icon">N</span>
+        <strong>NUVOPOINT</strong>
+    </div>
+    <p>Earn Points. Unlock Rewards.</p>
+    <div class="footer-links">
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('privacy_policy') }}">Privacy Policy</a>
+        <a href="{{ url_for('terms') }}">Terms</a>
+        <a href="{{ url_for('rewards_policy') }}">Rewards Policy</a>
+        <a href="{{ url_for('faq') }}">FAQ</a>
+    </div>
+    <p class="copyright">© 2026 Nuvopoint. All rights reserved.</p>
+</footer>
+
+{% if current_user.is_authenticated %}
+<nav class="bottom-nav">
+
+    <a href="{{ url_for('dashboard') }}"
+       class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+        ⌂
+        <span>Home</span>
+    </a>
+
+    <a href="{{ url_for('daily_quiz') }}"
+       class="{% if request.endpoint == 'daily_quiz' or request.endpoint == 'submit_daily_quiz_answer' %}active{% endif %}">
+        📝
+        <span>Daily Quiz</span>
+    </a>
+
+    <a href="{{ url_for('compete') }}"
+       class="{% if request.endpoint == 'compete' %}active{% endif %}">
+        ♛
+        <span>Compete</span>
+    </a>
+
+    <a href="{{ url_for('wallet') }}"
+       class="{% if request.endpoint == 'wallet' %}active{% endif %}">
+        ◈
+        <span>My Wallet</span>
+    </a>
+
+    <a href="{{ url_for('profile') }}"
+       class="{% if request.endpoint == 'profile' %}active{% endif %}">
+        ◎
+        <span>Profile</span>
+    </a>
+
+</nav>
+{% endif %}
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js")
+            .catch((error) => {
+                console.error("Service worker registration failed:", error);
+            });
+    });
+}
+</script>
+
+</body>
+</html>

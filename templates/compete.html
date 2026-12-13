@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block title %}Compete | Nuvopoint{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<section class="member-page">
+
+    <div class="member-hero compete-hero">
+        <span class="member-eyebrow">NUVOPOINT COMMUNITY</span>
+        <h1>Compete & Win</h1>
+        <p>Challenge yourself, improve your skills and climb the leaderboard.</p>
+    </div>
+
+    <div class="member-heading">
+        <h2>Leaderboard</h2>
+        <p>Discover the top performing members.</p>
+    </div>
+
+    <div class="leaderboard-tabs">
+        <span class="leaderboard-tab active">Daily</span>
+        <span class="leaderboard-tab">Weekly</span>
+        <span class="leaderboard-tab">Monthly</span>
+    </div>
+
+    <div class="empty-state">
+        <div class="empty-state-icon">🏆</div>
+        <h3>Leaderboard coming soon</h3>
+        <p>Rankings will appear here when the competition system is ready.</p>
+    </div>
+
+    <div class="member-info-card">
+        <h3>Your competition journey</h3>
+        <p>Complete eligible activities to prepare for the Nuvopoint leaderboard.</p>
+        <a href="{{ url_for('dashboard') }}" class="member-action">
+            Explore activities
+        </a>
+    </div>
+
+</section>
+{% endblock %}

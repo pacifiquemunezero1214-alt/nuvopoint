@@ -1,0 +1,73 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile | Nuvopoint{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<section class="member-page">
+
+    <div class="member-hero profile-hero">
+        <span class="member-eyebrow">YOUR ACCOUNT</span>
+        <h1>My Profile</h1>
+        <p>Manage your personal information and account.</p>
+    </div>
+
+    <div class="profile-card">
+        <div class="profile-avatar">
+            {{ current_user.full_name[0]|upper }}
+        </div>
+
+        <h2>{{ current_user.full_name }}</h2>
+        <span class="profile-status">Nuvopoint Member</span>
+
+        <div class="profile-details">
+            <div class="profile-detail">
+                <span>Full name</span>
+                <strong>{{ current_user.full_name }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Email address</span>
+                <strong>{{ current_user.email }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Phone number</span>
+                <strong>{{ current_user.phone }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Country</span>
+                <strong>{{ current_user.country }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Referral code</span>
+                <strong>{{ current_user.referral_code }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Email verification</span>
+                <strong>
+                    {% if current_user.email_verified %}
+                        Verified
+                    {% else %}
+                        Not verified
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Member since</span>
+                <strong>{{ current_user.created_at.strftime('%d %b %Y') }}</strong>
+            </div>
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="logout-action">
+            Log out of Nuvopoint
+        </a>
+    </div>
+
+</section>
+{% endblock %}

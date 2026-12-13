@@ -1,0 +1,92 @@
+
+{% extends "base.html" %}
+
+{% block title %}Nuvopoint | Earn Points. Unlock Rewards.{% endblock %}
+{% block description %}Learn, challenge your mind, answer quizzes and explore rewarding activities on Nuvopoint.{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">WELCOME TO NUVOPOINT</span>
+        <h1>Learn. Play.<br><span>Earn Points.</span></h1>
+        <p>
+            Challenge your knowledge, explore exciting activities
+            and make every learning moment count.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{{ url_for('signup') }}" class="btn btn-primary">Get Started</a>
+            <a href="{{ url_for('about') }}" class="btn btn-outline">Discover More</a>
+        </div>
+
+        <p class="small-note">
+            Participation and rewards are subject to eligibility and our Rewards Policy.
+        </p>
+    </div>
+
+    <div class="hero-art">
+        <div class="art-circle">
+            <div class="points-card">
+                <span class="points-symbol">✦</span>
+                <h2>1 Point</h2>
+                <p>Every eligible activity</p>
+            </div>
+            <div class="floating-star">✦</div>
+            <div class="floating-dot"></div>
+        </div>
+    </div>
+</section>
+
+<section class="features section">
+    <div class="section-heading">
+        <span class="eyebrow">EXPLORE NUVOPOINT</span>
+        <h2>Discover ways to challenge yourself</h2>
+        <p>Build knowledge and sharpen your skills through different activities.</p>
+    </div>
+
+    <div class="feature-grid">
+        <article class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>Quizzes & Knowledge</h3>
+            <p>Test your general knowledge and learn something new.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">➗</div>
+            <h3>Math Challenges</h3>
+            <p>Practice calculations, logic and problem-solving.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">💻</div>
+            <h3>Technology</h3>
+            <p>Explore computers, internet skills and digital knowledge.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Brain Games</h3>
+            <p>Improve memory, reasoning and decision-making.</p>
+        </article>
+    </div>
+</section>
+
+<section class="how-section section">
+    <div class="section-heading">
+        <span class="eyebrow">HOW IT WORKS</span>
+        <h2>Your journey starts here</h2>
+    </div>
+
+    <div class="steps-grid">
+        <div class="step-card"><strong>01</strong><h3>Create an account</h3><p>Register for your Nuvopoint account.</p></div>
+        <div class="step-card"><strong>02</strong><h3>Explore activities</h3><p>Choose from available activities and challenges.</p></div>
+        <div class="step-card"><strong>03</strong><h3>Earn eligible points</h3><p>Complete activities according to the published rules.</p></div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <h2>Ready to begin?</h2>
+    <p>Join Nuvopoint and start exploring today.</p>
+    <a href="{{ url_for('signup') }}" class="btn btn-light">Create your account</a>
+</section>
+{% endblock %}

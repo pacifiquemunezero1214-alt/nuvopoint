@@ -1,0 +1,360 @@
+
+{% extends "base.html" %}
+
+{% block title %}Daily Quiz | Nuvopoint{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<section class="quiz-page">
+    <div class="quiz-container">
+
+        <div class="quiz-header">
+            <span class="quiz-label">NUVOPOINT DAILY CHALLENGE</span>
+            <h1>Daily Quiz</h1>
+            <p>Answer simple questions and earn points every day.</p>
+        </div>
+
+        <div class="quiz-stats">
+            <div class="quiz-stat">
+                <span>Questions</span>
+                <strong>{{ question_number if not completed and not answered else total_questions }} / 10</strong>
+            </div>
+            <div class="quiz-stat">
+                <span>Points earned today</span>
+                <strong>{{ daily_points }} pts</strong>
+            </div>
+            <div class="quiz-stat">
+                <span>Your balance</span>
+                <strong>{{ wallet.points_balance }} pts</strong>
+            </div>
+        </div>
+
+        {% if completed %}
+
+            <div class="quiz-card completion-card">
+                <div class="completion-icon">🏆</div>
+                <h2>Daily Quiz Completed!</h2>
+                <p>You have answered all {{ total_questions }} questions for today.</p>
+                <p>Come back tomorrow for another challenge.</p>
+                <a href="{{ url_for('dashboard') }}" class="quiz-button">
+                    Back to Dashboard
+                </a>
+            </div>
+
+        {% elif answered %}
+
+            <div class="quiz-card result-card">
+                <div class="result-icon">
+                    {% if is_correct %}🎉{% else %}💡{% endif %}
+                </div>
+
+                <h2>
+                    {% if is_correct %}
+                        Correct Answer!
+                    {% else %}
+                        Good Try!
+                    {% endif %}
+                </h2>
+
+                <p>{{ feedback_message }}</p>
+
+                <div class="answer-review">
+                    <p><strong>Your answer:</strong> {{ selected_option }}</p>
+                    <p><strong>Correct answer:</strong>
+                        {{ question.correct_option }} -
+                        {{ question|attr('option_' ~ question.correct_option|lower) }}
+                    </p>
+
+                    {% if question.explanation %}
+                        <p><strong>Explanation:</strong> {{ question.explanation }}</p>
+                    {% endif %}
+                </div>
+
+                <p id="next-message">Next question in 3 seconds...</p>
+
+                <a href="{{ next_url }}" id="next-button" class="quiz-button">
+                    Continue
+                </a>
+            </div>
+
+            <script>
+                let seconds = 3;
+                const message = document.getElementById("next-message");
+                const button = document.getElementById("next-button");
+
+                button.style.display = "none";
+
+                const timer = setInterval(function () {
+                    seconds--;
+
+                    if (seconds > 0) {
+                        message.textContent =
+                            "Next question in " + seconds + " seconds...";
+                    } else {
+                        clearInterval(timer);
+                        message.textContent = "Loading next question...";
+                        window.location.href = button.href;
+                    }
+                }, 1000);
+            </script>
+
+        {% else %}
+
+            <div class="quiz-progress">
+                <div class="quiz-progress-text">
+                    <span>Question {{ question_number }} of 10</span>
+                    <span>{{ ((question_number / 10) * 100)|int }}%</span>
+                </div>
+                <div class="quiz-progress-track">
+                    <div class="quiz-progress-fill"
+                         style="width: {{ (question_number / 10) * 100 }}%">
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-card">
+                <span class="question-category">{{ question.category }}</span>
+                <h2>{{ question.question_text }}</h2>
+
+                <form method="POST"
+                      action="{{ url_for('submit_daily_quiz_answer', assignment_id=assignment.id) }}"
+                      id="quiz-form">
+
+                    <input type="hidden" name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <div class="quiz-options">
+
+                        {% for letter in ['A', 'B', 'C', 'D'] %}
+                            <label class="quiz-option">
+                                <input type="radio"
+                                       name="selected_option"
+                                       value="{{ letter }}"
+                                       required>
+
+                                <span class="option-letter">{{ letter }}</span>
+
+                                <span class="option-text">
+                                    {{ question|attr('option_' ~ letter|lower) }}
+                                </span>
+                            </label>
+                        {% endfor %}
+
+                    </div>
+
+                    <button type="submit" class="quiz-button">
+                        Submit Answer
+                    </button>
+                </form>
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+<style>
+.quiz-page {
+    padding: 45px 16px;
+    min-height: 70vh;
+}
+
+.quiz-container {
+    max-width: 760px;
+    margin: auto;
+}
+
+.quiz-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.quiz-label {
+    color: #6558dc;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.quiz-header h1 {
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.quiz-header p {
+    color: #777;
+}
+
+.quiz-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.quiz-stat {
+    background: #f4f3ff;
+    padding: 17px 10px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.quiz-stat span {
+    display: block;
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.quiz-stat strong {
+    font-size: 17px;
+}
+
+.quiz-card {
+    background: white;
+    border: 1px solid #e9e9ef;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+}
+
+.question-category {
+    display: inline-block;
+    background: #eeeaff;
+    color: #6558dc;
+    border-radius: 30px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.quiz-card h2 {
+    font-size: 23px;
+    line-height: 1.5;
+    margin: 20px 0;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.quiz-option:has(input:checked) {
+    border-color: #6558dc;
+    background: #f4f2ff;
+}
+
+.quiz-option input {
+    accent-color: #6558dc;
+}
+
+.option-letter {
+    background: #eeeaff;
+    color: #6558dc;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.option-text {
+    flex: 1;
+}
+
+.quiz-button {
+    display: inline-block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    background: #6558dc;
+    color: white !important;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.quiz-button:hover {
+    background: #5043c4;
+}
+
+.quiz-progress {
+    margin-bottom: 18px;
+}
+
+.quiz-progress-text {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.quiz-progress-track {
+    height: 9px;
+    background: #e9e9ef;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.quiz-progress-fill {
+    height: 100%;
+    background: #6558dc;
+    border-radius: 20px;
+}
+
+.completion-card,
+.result-card {
+    text-align: center;
+}
+
+.completion-icon,
+.result-icon {
+    font-size: 55px;
+}
+
+.answer-review {
+    background: #f7f7fb;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: left;
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+#next-message {
+    color: #6558dc;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+@media(max-width: 550px) {
+    .quiz-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-card {
+        padding: 20px;
+    }
+
+    .quiz-header h1 {
+        font-size: 29px;
+    }
+}
+</style>
+{% endblock %}

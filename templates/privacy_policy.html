@@ -1,0 +1,414 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+.privacy-page {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 15px;
+    color: #263248;
+}
+.privacy-hero {
+    background: linear-gradient(135deg, #6546e8, #2878f0);
+    color: white;
+    padding: 45px 25px;
+    border-radius: 20px;
+    text-align: center;
+}
+.privacy-hero h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin-bottom: 12px;
+}
+.privacy-hero p {
+    line-height: 1.8;
+    max-width: 750px;
+    margin: auto;
+}
+.privacy-section {
+    background: white;
+    padding: 25px;
+    margin-top: 18px;
+    border-radius: 15px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.05);
+}
+.privacy-section h2 {
+    color: #6546e8;
+    margin-bottom: 13px;
+    font-size: 21px;
+}
+.privacy-section p,
+.privacy-section li {
+    line-height: 1.85;
+    margin-bottom: 10px;
+}
+.privacy-section ul {
+    padding-left: 22px;
+}
+.privacy-note {
+    background: #f1f5ff;
+    border-left: 4px solid #2878f0;
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+.privacy-footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #666;
+}
+.privacy-page a {
+    color: #6546e8;
+    font-weight: 600;
+}
+</style>
+
+<div class="privacy-page">
+
+    <section class="privacy-hero">
+        <h1>Privacy Policy</h1>
+        <p>
+            Your privacy matters to us. This Privacy Policy
+            explains how Nuvopoint collects, uses, protects,
+            and manages information when you use our website
+            and services.
+        </p>
+        <p><strong>Last updated: December 13, 2026</strong></p>
+    </section>
+
+    <section class="privacy-section">
+        <h2>1. Introduction</h2>
+        <p>
+            Welcome to Nuvopoint. We respect the privacy of
+            our users and are committed to handling personal
+            information responsibly.
+        </p>
+        <p>
+            This policy applies to information collected
+            through the Nuvopoint website, user accounts,
+            educational activities, points system, wallet,
+            and related services.
+        </p>
+        <p>
+            By using Nuvopoint, you acknowledge that you
+            have read this policy. Where consent is legally
+            required, we will request it separately.
+        </p>
+    </section>
+
+    <section class="privacy-section">
+        <h2>2. Information We Collect</h2>
+        <p>
+            Depending on how you use Nuvopoint, we may
+            collect the following categories of information:
+        </p>
+        <ul>
+            <li>
+                <strong>Account information:</strong>
+                username, full name, email address, and
+                telephone number provided during registration.
+            </li>
+            <li>
+                <strong>Account security information:</strong>
+                password authentication data and information
+                used to protect your account.
+            </li>
+            <li>
+                <strong>Activity information:</strong>
+                quiz answers, challenge results, completed
+                activities, and earned points.
+            </li>
+            <li>
+                <strong>Wallet information:</strong>
+                points balance, transaction history, and
+                withdrawal request details.
+            </li>
+            <li>
+                <strong>Technical information:</strong>
+                browser type, device information, IP address,
+                and technical logs where collected by our
+                website or hosting services.
+            </li>
+            <li>
+                <strong>Communication information:</strong>
+                messages, questions, and support requests
+                you send to us.
+            </li>
+        </ul>
+        <p>
+            We only request information that is relevant
+            to providing, maintaining, and improving our
+            services.
+        </p>
+    </section>
+
+    <section class="privacy-section">
+        <h2>3. How We Use Your Information</h2>
+        <p>We may use collected information to:</p>
+        <ul>
+            <li>Create and manage user accounts.</li>
+            <li>Authenticate users and protect account access.</li>
+            <li>Provide quizzes, mathematics challenges, and word puzzles.</li>
+            <li>Calculate and maintain points and wallet balances.</li>
+            <li>Review withdrawal requests and prevent fraudulent activity.</li>
+            <li>Respond to questions and provide customer support.</li>
+            <li>Maintain website functionality and security.</li>
+            <li>Understand website performance and improve user experience.</li>
+            <li>Meet applicable legal and regulatory obligations.</li>
+        </ul>
+    </section>
+
+    <section class="privacy-section">
+        <h2>4. Password and Account Security</h2>
+        <p>
+            Users are responsible for keeping their login
+            credentials confidential and for activities
+            carried out through their accounts.
+        </p>
+        <p>
+            We use appropriate technical and organizational
+            measures to protect account information.
+            Passwords should be stored using secure
+            password-hashing methods rather than as
+            readable plain text.
+        </p>
+        <p>
+            No online platform can guarantee absolute
+            security. Users should contact us promptly
+            if they suspect unauthorized access to
+            their accounts.
+        </p>
+    </section>
+
+    <section class="privacy-section">
+        <h2>5. Points, Wallet and Withdrawals</h2>
+        <p>
+            Nuvopoint records activity results, earned
+            points, wallet balances, and relevant
+            transactions to operate its rewards system.
+        </p>
+        <p>
+            Where a user submits a withdrawal request,
+            we may process information necessary to
+            verify account ownership, review eligibility,
+            prevent abuse, and arrange payment.
+        </p>
+        <p>
+            Payment information may be processed by
+            relevant payment providers when a payment
+            service is used.
+        </p>
+        <p>
+            Users should not share passwords, PINs,
+            or other confidential payment credentials
+            through support messages.
+        </p>
+    </section>
+
+    <section class="privacy-section">
+        <h2>6. Cookies and Similar Technologies</h2>
+        <p>
+            Nuvopoint or its service providers may use
+            cookies and similar technologies to support
+            website functionality and understand how
+            visitors use the website.
+        </p>
+        <p>Cookies may be used for purposes such as:</p>
+        <ul>
+            <li>Maintaining login sessions.</li>
+            <li>Supporting security and essential website functions.</li>
+            <li>Remembering certain website preferences.</li>
+            <li>Measuring website traffic and performance.</li>
+            <li>Supporting advertising services where enabled.</li>
+        </ul>
+        <p>
+            You can manage cookies through your browser
+            settings. Disabling essential cookies may
+            affect some website features.
+        </p>
+    </section>
+
+    <section class="privacy-section">
+        <h2>7. Google AdSense and Advertising</h2>
+        <p>
+            Nuvopoint may display advertisements provided
+            by Google AdSense or other advertising partners
+            when these services are enabled.
+        </p>
+        <p>
+            Third-party advertising providers may use
+            cookies, web beacons, IP addresses, or similar
+            technologies to display, measure, and improve
+            advertisements.
+        </p>
+        <p>
+            Google's use of advertising cookies may enable
+            Google and its partners to serve advertisements
+            based on visits to this website and other
+            websites, subject to applicable settings
+            and consent requirements.
+        </p>
+        <p>
+            Users can learn more about Google's advertising
+            practices and manage available advertising
+            preferences through Google's advertising
+            settings.
+        </p>
+        <p>
+            Google advertising information:
+            <a href="https://policies.google.com/technologies/ads"
+               target="_blank" rel="noopener noreferrer">
+                How Google uses information from sites or apps
+            </a>.
+        </p>
+        <p>
+            Advertising services may not be active at
+            all times. This section describes how
+            advertising technologies may operate if
+            they are implemented on Nuvopoint.
+        </p>
+    </section>
+
+    <section class="privacy-section">
+        <h2>8. Third-Party Services</h2>
+        <p>
+            We may use third-party providers to support
+            website hosting, security, analytics,
+            communications, payment processing, and
+            advertising.
+        </p>
+        <p>
+            These providers may process relevant
+            information according to their own privacy
+            policies and applicable agreements.
+        </p>
+        <p>
+            Nuvopoint does not control the privacy
+            practices of independent third-party
+            websites or services. Users should review
+            their policies before using them.
+        </p>
+    </section>
+
+    <section class="privacy-section">
+        <h2>9. Sharing of Information</h2>
+        <p>
+            We do not disclose personal information
+            indiscriminately. Information may be shared
+            where reasonably necessary:
+        </p>
+        <ul>
+            <li>With service providers supporting our operations.</li>
+            <li>With payment providers when processing relevant transactions.</li>
+            <li>When required by applicable law or lawful authority.</li>
+            <li>To investigate suspected fraud, abuse, or security incidents.</li>
+            <li>To protect the rights, safety, and security of users and Nuvopoint.</li>
+        </ul>
+    </section>
+
+    <section class="privacy-section">
+        <h2>10. Data Retention</h2>
+        <p>
+            We retain personal information for as long
+            as reasonably necessary to provide services,
+            maintain account records, resolve disputes,
+            protect platform security, and meet applicable
+            legal obligations.
+        </p>
+        <p>
+            Retention periods may differ depending on
+            the type of information and the purpose
+            for which it was collected.
+        </p>
+    </section>
+
+    <section class="privacy-section">
+        <h2>11. Your Privacy Rights</h2>
+        <p>
+            Subject to applicable law, you may have
+            the right to:
+        </p>
+        <ul>
+            <li>Request access to your personal information.</li>
+            <li>Request correction of inaccurate information.</li>
+            <li>Request deletion of eligible personal information.</li>
+            <li>Object to or request restriction of certain processing.</li>
+            <li>Withdraw consent where processing is based on consent.</li>
+            <li>Ask questions about how your information is used.</li>
+        </ul>
+        <p>
+            To make a privacy-related request, contact
+            Nuvopoint through the website's Contact page.
+            We may need to verify your identity before
+            responding.
+        </p>
+    </section>
+
+    <section class="privacy-section">
+        <h2>12. Children's Privacy</h2>
+        <p>
+            Nuvopoint is not intended to knowingly
+            collect personal information from children
+            in circumstances where parental consent
+            is required by applicable law.
+        </p>
+        <p>
+            If you believe a child has provided personal
+            information without the required permission,
+            please contact us so that we can review
+            the situation and take appropriate action.
+        </p>
+    </section>
+
+    <section class="privacy-section">
+        <h2>13. International Data Processing</h2>
+        <p>
+            Some service providers may process or store
+            information in countries other than the
+            country where a user lives.
+        </p>
+        <p>
+            Where applicable, we take steps intended
+            to ensure that personal information receives
+            appropriate protection during such processing.
+        </p>
+    </section>
+
+    <section class="privacy-section">
+        <h2>14. Changes to This Privacy Policy</h2>
+        <p>
+            We may update this Privacy Policy when
+            our services, technologies, or legal
+            requirements change.
+        </p>
+        <p>
+            Updated versions will be published on
+            this page with a revised update date.
+            We encourage users to review this page
+            periodically.
+        </p>
+    </section>
+
+    <section class="privacy-section">
+        <h2>15. Contact Us</h2>
+        <p>
+            If you have questions, concerns, or requests
+            about this Privacy Policy or the handling
+            of your personal information, please contact
+            us through our Contact page.
+        </p>
+        <p>
+            <a href="{{ url_for('contact') }}">
+                Contact Nuvopoint Support
+            </a>
+        </p>
+    </section>
+
+    <div class="privacy-footer">
+        <h3>Nuvopoint</h3>
+        <p>Your privacy and trust matter to us.</p>
+    </div>
+
+</div>
+{% endblock %}

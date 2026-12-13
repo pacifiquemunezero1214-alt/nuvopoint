@@ -1,0 +1,288 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+.faq-page {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 15px;
+    color: #263248;
+}
+.faq-hero {
+    text-align: center;
+    color: white;
+    padding: 45px 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #6546e8, #2878f0);
+}
+.faq-hero h1 {
+    font-size: clamp(30px, 5vw, 42px);
+    margin-bottom: 12px;
+}
+.faq-hero p {
+    line-height: 1.8;
+}
+.faq-list {
+    margin-top: 25px;
+}
+.faq-item {
+    background: white;
+    border-radius: 13px;
+    margin-bottom: 13px;
+    box-shadow: 0 3px 14px rgba(0,0,0,.06);
+    overflow: hidden;
+}
+.faq-item summary {
+    padding: 19px;
+    cursor: pointer;
+    font-weight: 700;
+    color: #6546e8;
+    line-height: 1.6;
+    list-style: none;
+    position: relative;
+    padding-right: 45px;
+}
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+.faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 24px;
+}
+.faq-item[open] summary::after {
+    content: "−";
+}
+.faq-answer {
+    padding: 0 19px 19px;
+    line-height: 1.85;
+    color: #4b5563;
+}
+.faq-answer a {
+    color: #6546e8;
+    font-weight: 600;
+}
+.faq-contact {
+    margin-top: 25px;
+    padding: 25px;
+    text-align: center;
+    background: #f2efff;
+    border-radius: 16px;
+}
+.faq-contact a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 22px;
+    background: #6546e8;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+
+<div class="faq-page">
+
+    <section class="faq-hero">
+        <h1>Frequently Asked Questions</h1>
+        <p>
+            Find answers to common questions about Nuvopoint,
+            daily activities, points, rewards, and your account.
+        </p>
+    </section>
+
+    <div class="faq-list">
+
+        <details class="faq-item">
+            <summary>1. What is Nuvopoint?</summary>
+            <div class="faq-answer">
+                <p>
+                    Nuvopoint is an online learning and interactive
+                    challenge platform. Users can participate in
+                    quizzes, mathematics challenges, general
+                    knowledge questions, and word puzzles while
+                    collecting points according to platform rules.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>2. How do I create a Nuvopoint account?</summary>
+            <div class="faq-answer">
+                <p>
+                    Visit the registration page, provide the
+                    required information, and follow the
+                    instructions to create your account.
+                    Keep your login details secure.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>3. How can I earn points?</summary>
+            <div class="faq-answer">
+                <p>
+                    You can earn points by participating in
+                    eligible activities such as Daily Quiz,
+                    Math Challenge, General Knowledge, and
+                    Word Puzzle. Points are awarded according
+                    to the rules of each activity.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>4. How many points can I earn per day?</summary>
+            <div class="faq-answer">
+                <p>
+                    Nuvopoint currently applies a combined
+                    daily earning limit of 97 points across
+                    eligible activities. Your actual earnings
+                    depend on correct answers, completed
+                    activities, and the remaining daily limit.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>5. How many points are equal to one dollar?</summary>
+            <div class="faq-answer">
+                <p>
+                    The Nuvopoint conversion rate is:
+                </p>
+                <p><strong>1,000 points = $1 USD.</strong></p>
+                <p><strong>5,000 points = $5 USD.</strong></p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>6. When can I request a withdrawal?</summary>
+            <div class="faq-answer">
+                <p>
+                    When your available points balance reaches
+                    at least 5,000 points, you become eligible
+                    to submit a withdrawal request for $5 USD,
+                    subject to account verification and the
+                    platform's withdrawal rules.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>7. How do I withdraw my money?</summary>
+            <div class="faq-answer">
+                <p>
+                    Follow the withdrawal instructions available
+                    in your Nuvopoint account. Provide accurate
+                    payment information and submit your request.
+                    Requests may be reviewed before payment is
+                    processed.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>8. How long does withdrawal processing take?</summary>
+            <div class="faq-answer">
+                <p>
+                    Processing time may depend on account
+                    verification, request review, payment
+                    provider availability, and other operational
+                    factors. Please check the withdrawal
+                    information displayed on the platform.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>9. Do incorrect answers earn points?</summary>
+            <div class="faq-answer">
+                <p>
+                    Points are awarded according to the rules
+                    of each activity. Incorrect answers do not
+                    receive the correct-answer reward.
+                    Certain activities may have separate
+                    completion bonuses when their stated
+                    conditions are met.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>10. Can I answer the same question more than once?</summary>
+            <div class="faq-answer">
+                <p>
+                    Each assigned question is intended for
+                    one answer. Repeated submissions do not
+                    generate additional rewards for the same
+                    question.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>11. What happens when I reach the daily points limit?</summary>
+            <div class="faq-answer">
+                <p>
+                    Once you reach the combined daily earning
+                    limit of 97 points, additional eligible
+                    activities will not increase your points
+                    earnings for that day. You can return
+                    when the next daily earning period begins.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>12. Can I create multiple accounts?</summary>
+            <div class="faq-answer">
+                <p>
+                    Users should maintain their own genuine
+                    accounts and must not create additional
+                    accounts to manipulate points, rewards,
+                    or withdrawal processes. Suspicious
+                    activity may be reviewed.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>13. How does Nuvopoint protect my information?</summary>
+            <div class="faq-answer">
+                <p>
+                    Nuvopoint uses security measures intended
+                    to protect account information and platform
+                    operations. Read our
+                    <a href="{{ url_for('privacy_policy') }}">
+                        Privacy Policy
+                    </a>
+                    for more information about data collection
+                    and privacy practices.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>14. How can I contact Nuvopoint support?</summary>
+            <div class="faq-answer">
+                <p>
+                    If you have a question or experience a
+                    problem, visit our Contact page to reach
+                    the support team.
+                </p>
+            </div>
+        </details>
+
+    </div>
+
+    <section class="faq-contact">
+        <h2>Still Have Questions?</h2>
+        <p>We are here to help you understand and use Nuvopoint.</p>
+        <a href="{{ url_for('contact') }}">Contact Support</a>
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,120 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Nuvopoint{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="dashboard-welcome">
+        <span class="eyebrow">YOUR NUVOPOINT SPACE</span>
+        <h1>Welcome, {{ current_user.full_name }}!</h1>
+        <p>Explore activities, earn points and unlock rewards.</p>
+    </div>
+    <div class="install-app-card" id="installAppCard" hidden>
+        <div>
+            <h3>Install Nuvopoint App</h3>
+            <p>Install Nuvopoint on your device for easier access.</p>
+        </div>
+        <button type="button" id="installAppBtn">
+            Install App
+        </button>
+    </div>
+
+    <script>
+    (() => {
+        const card = document.getElementById("installAppCard");
+        const button = document.getElementById("installAppBtn");
+
+        if (!card || !button) return;
+
+        let deferredPrompt = null;
+
+        const isInstalled = () =>
+            window.matchMedia("(display-mode: standalone)").matches ||
+            window.navigator.standalone === true;
+
+        if (isInstalled()) {
+            card.hidden = true;
+            return;
+        }
+
+        window.addEventListener("beforeinstallprompt", (event) => {
+            event.preventDefault();
+            deferredPrompt = event;
+
+            if (!isInstalled()) {
+                card.hidden = false;
+            }
+        });
+
+        button.addEventListener("click", async () => {
+            if (!deferredPrompt) return;
+
+            deferredPrompt.prompt();
+            const choice = await deferredPrompt.userChoice;
+
+            deferredPrompt = null;
+
+            if (choice.outcome === "accepted") {
+                card.hidden = true;
+            }
+        });
+
+        window.addEventListener("appinstalled", () => {
+            deferredPrompt = null;
+            card.hidden = true;
+        });
+    })();
+    </script>
+
+    <div class="points-card">
+        <div>
+            <span>Your points balance</span>
+            <h2>0 <small>PTS</small></h2>
+            <p>Keep completing activities to earn more.</p>
+        </div>
+        <div class="points-icon">✦</div>
+    </div>
+
+    <div class="dashboard-heading">
+        <h2>Explore Nuvopoint</h2>
+        <p>Choose an activity to get started.</p>
+    </div>
+
+    <div class="activity-grid">
+        <a href="{{ url_for('daily_quiz') }}" class="activity-card">
+    <span class="activity-icon">🧠</span>
+    <h3>Daily Quiz</h3>
+    <p>Test your knowledge.</p>
+</a>
+
+<a href="{{ url_for('math_challenge') }}" class="activity-card">
+    <span class="activity-icon">➗</span>
+    <h3>Math Challenge</h3>
+    <p>5 easy questions every day. Earn 1 point per correct answer.</p>
+</a>
+
+<a href="{{ url_for('general_knowledge') }}" class="activity-card">
+    <span class="activity-icon">🌍</span>
+    <h3>General Knowledge</h3>
+    <p>10 questions every day. Earn 3 points per correct answer.</p>
+</a>
+
+        <a href="{{ url_for('word_puzzle') }}" class="activity-card">
+            <span class="activity-icon">💡</span>
+            <h3>Brain Games</h3>
+            <p>Improve your thinking.</p>
+        </a>
+    </div>
+
+    <div class="daily-progress">
+        <h3>Daily earning limit</h3>
+        <p>0 / 97 points earned today</p>
+        <div class="progress-track">
+            <div class="progress-fill"></div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+```

@@ -1,0 +1,225 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+.wp-container {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 20px;
+}
+.wp-card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 22px rgba(0,0,0,0.08);
+}
+.wp-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+.wp-header h1 {
+    color: #6546e8;
+    margin-bottom: 8px;
+}
+.wp-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+.wp-stat {
+    background: #f3f0ff;
+    padding: 13px 7px;
+    border-radius: 12px;
+    text-align: center;
+}
+.wp-stat strong {
+    display: block;
+    color: #6546e8;
+    font-size: 21px;
+}
+.wp-stat span {
+    font-size: 12px;
+    color: #555;
+}
+.wp-progress {
+    height: 9px;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 22px;
+}
+.wp-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6546e8, #16b889);
+    transition: width .3s ease;
+}
+.wp-scramble {
+    background: #f3f0ff;
+    border: 2px dashed #6546e8;
+    border-radius: 15px;
+    padding: 25px 10px;
+    text-align: center;
+    margin: 20px 0;
+}
+.wp-scramble h2 {
+    color: #6546e8;
+    font-size: 34px;
+    letter-spacing: 7px;
+    margin: 5px 0;
+}
+.wp-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 10px 0;
+    cursor: pointer;
+}
+.wp-option:has(input:checked) {
+    border: 2px solid #6546e8;
+    background: #f3f0ff;
+}
+.wp-option input {
+    accent-color: #6546e8;
+    width: 18px;
+    height: 18px;
+}
+.wp-submit, .wp-next {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    background: #6546e8;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 18px;
+}
+.wp-submit:hover, .wp-next:hover {
+    background: #5034c5;
+}
+.wp-feedback {
+    padding: 16px;
+    border-radius: 12px;
+    margin: 18px 0;
+    background: #f0f9f4;
+    color: #176b3a;
+}
+.wp-feedback.wrong {
+    background: #fff1f0;
+    color: #b42318;
+}
+.wp-complete {
+    text-align: center;
+    padding: 30px 10px;
+}
+.wp-complete h2 {
+    color: #16a36a;
+}
+@media(max-width:480px) {
+    .wp-container { padding: 12px; }
+    .wp-card { padding: 17px; }
+    .wp-stats { gap: 6px; }
+    .wp-stat span { font-size: 10px; }
+}
+</style>
+
+<div class="wp-container">
+    <div class="wp-card">
+
+        <div class="wp-header">
+            <h1>Word Puzzle</h1>
+            <p>Unscramble the letters and find the correct word.</p>
+        </div>
+
+        <div class="wp-stats">
+            <div class="wp-stat">
+                <strong>{{ answered_count|default(0) }}/10</strong>
+                <span>Answered</span>
+            </div>
+            <div class="wp-stat">
+                <strong>+2</strong>
+                <span>Per correct answer</span>
+            </div>
+            <div class="wp-stat">
+                <strong>+2</strong>
+                <span>Completion bonus</span>
+            </div>
+        </div>
+
+        <p><strong>Today's total points:</strong> {{ daily_points }}</p>
+
+        {% if completed %}
+
+            <div class="wp-complete">
+                <h2>Congratulations!</h2>
+                <h3>You completed today's Word Puzzle.</h3>
+                <p>You answered all 10 questions.</p>
+                <p>Come back tomorrow for another challenge!</p>
+            </div>
+
+        {% elif answered|default(false) %}
+
+            <div class="wp-feedback {% if not is_correct %}wrong{% endif %}">
+                <strong>{{ feedback_message }}</strong>
+                {% if question.explanation %}
+                    <p>{{ question.explanation }}</p>
+                {% endif %}
+            </div>
+
+            <p><strong>Points earned:</strong> {{ points_awarded }}</p>
+
+            {% if bonus_awarded|default(0) > 0 %}
+                <p><strong>Completion bonus:</strong> +{{ bonus_awarded }} points</p>
+            {% endif %}
+
+            <a href="{{ next_url }}" class="wp-next">Continue</a>
+
+        {% else %}
+
+            <p><strong>Question {{ question_number }} of {{ total_questions }}</strong></p>
+
+            {% set progress = (answered_count / total_questions * 100)|int %}
+            <div class="wp-progress">
+                <div class="wp-progress-fill" style="width: {{ progress }}%;"></div>
+            </div>
+
+            <div class="wp-scramble">
+                <p>Unscramble these letters:</p>
+                <h2>{{ question.scrambled_word }}</h2>
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('submit_word_puzzle_answer', assignment_id=assignment.id) }}">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                {% for letter in ['A', 'B', 'C', 'D'] %}
+                    <label class="wp-option">
+                        <input type="radio"
+                               name="selected_option"
+                               value="{{ letter }}"
+                               required>
+                        <strong>{{ letter }}.</strong>
+                        <span>{{ question['option_' ~ letter|lower] }}</span>
+                    </label>
+                {% endfor %}
+
+                <button type="submit" class="wp-submit">
+                    Submit Answer
+                </button>
+            </form>
+
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

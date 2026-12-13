@@ -1,0 +1,245 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+.about-page {
+    max-width: 1050px;
+    margin: 25px auto;
+    padding: 15px;
+    color: #263248;
+}
+.about-hero {
+    padding: 55px 25px;
+    text-align: center;
+    color: white;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #6546e8, #2878f0);
+}
+.about-hero h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin-bottom: 14px;
+}
+.about-hero p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 16px;
+}
+.about-section {
+    background: white;
+    padding: 25px;
+    margin-top: 22px;
+    border-radius: 17px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.06);
+}
+.about-section h2 {
+    color: #6546e8;
+    margin-bottom: 13px;
+}
+.about-section p, .about-section li {
+    line-height: 1.8;
+}
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 18px;
+}
+.about-card {
+    padding: 20px;
+    background: #f6f7ff;
+    border-radius: 14px;
+    border: 1px solid #e8e5ff;
+}
+.about-card h3 {
+    color: #6546e8;
+    margin-bottom: 10px;
+}
+.about-conversion {
+    text-align: center;
+    background: linear-gradient(135deg, #f0edff, #eaf4ff);
+    border: 1px solid #dcd5ff;
+}
+.conversion-amount {
+    font-size: clamp(30px, 6vw, 44px);
+    font-weight: 800;
+    color: #6546e8;
+    margin: 18px 0;
+}
+.about-note {
+    padding: 15px;
+    border-left: 4px solid #2878f0;
+    background: #f1f6ff;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+.about-footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #555;
+}
+</style>
+
+<div class="about-page">
+
+    <section class="about-hero">
+        <h1>Welcome to Nuvopoint</h1>
+        <p>
+            Learn, challenge yourself, improve your knowledge,
+            and earn points through engaging daily activities.
+            Nuvopoint brings learning and interactive challenges
+            together in one digital platform.
+        </p>
+    </section>
+
+    <section class="about-section">
+        <h2>What Is Nuvopoint?</h2>
+        <p>
+            Nuvopoint is an online learning and interactive
+            challenge platform designed to help users develop
+            knowledge, improve thinking skills, and participate
+            in educational activities.
+        </p>
+        <p>
+            Users can take quizzes, solve simple mathematics
+            problems, answer general knowledge questions, and
+            play word puzzles. Eligible activities award points
+            according to the platform's rules.
+        </p>
+    </section>
+
+    <section class="about-section">
+        <h2>Our Mission</h2>
+        <p>
+            Our mission is to make learning more engaging and
+            accessible by providing simple educational activities
+            that encourage curiosity, consistency, and continuous
+            personal development.
+        </p>
+    </section>
+
+    <section class="about-section">
+        <h2>Our Vision</h2>
+        <p>
+            We aim to build a trusted digital platform where
+            people can learn something new, challenge their
+            abilities, and enjoy meaningful educational
+            experiences every day.
+        </p>
+    </section>
+
+    <section class="about-section">
+        <h2>Explore Our Activities</h2>
+
+        <div class="about-grid">
+
+            <div class="about-card">
+                <h3>Daily Quiz</h3>
+                <p>
+                    Answer daily multiple-choice questions
+                    and test your knowledge across different
+                    topics.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Math Challenge</h3>
+                <p>
+                    Practice basic addition and subtraction
+                    through short daily mathematics challenges.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>General Knowledge</h3>
+                <p>
+                    Explore interesting facts and improve
+                    your understanding of the world through
+                    general knowledge questions.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Word Puzzle</h3>
+                <p>
+                    Improve vocabulary and logical thinking
+                    by arranging scrambled letters to discover
+                    the correct words.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about-section about-conversion">
+        <h2>Points Conversion and Withdrawals</h2>
+
+        <p>
+            Nuvopoint allows eligible users to convert
+            accumulated points into US dollars according
+            to the platform's conversion rate.
+        </p>
+
+        <div class="conversion-amount">
+            5,000 Points = $5 USD
+        </div>
+
+        <p><strong>Conversion rate: 1,000 points = $1 USD.</strong></p>
+
+        <p>
+            Once your available points balance reaches
+            5,000 points, you become eligible to submit
+            a withdrawal request for $5 USD.
+        </p>
+
+        <div class="about-note">
+            <strong>Important information:</strong>
+            Reaching the minimum points balance makes
+            you eligible to request a withdrawal. Requests
+            are subject to account verification, platform
+            rules, payment availability, and approval.
+            Processing time may vary.
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2>Fair Play and Transparency</h2>
+        <p>
+            We encourage all users to participate honestly
+            and follow the platform's rules.
+        </p>
+        <ul>
+            <li>Points are awarded according to activity rules.</li>
+            <li>Daily earning limits may apply.</li>
+            <li>Duplicate or fraudulent activity is not allowed.</li>
+            <li>Points and withdrawal requests are subject to verification.</li>
+        </ul>
+    </section>
+
+    <section class="about-section">
+        <h2>Our Commitment to Users</h2>
+        <p>
+            We are committed to improving Nuvopoint by making
+            our platform easier to use, providing clear
+            information, protecting user information, and
+            developing useful educational activities.
+        </p>
+    </section>
+
+    <section class="about-section">
+        <h2>Contact and Support</h2>
+        <p>
+            Have a question, suggestion, or problem using
+            Nuvopoint? Please visit our Contact page to
+            reach our support team.
+        </p>
+    </section>
+
+    <div class="about-footer">
+        <h3>Thank you for being part of Nuvopoint.</h3>
+        <p>Learn More. Challenge Yourself. Keep Growing.</p>
+    </div>
+
+</div>
+{% endblock %}

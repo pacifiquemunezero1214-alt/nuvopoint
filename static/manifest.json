@@ -1,0 +1,20 @@
+
+{
+  "id": "/",
+  "name": "Nuvopoint - Earn Points. Unlock Rewards.",
+  "short_name": "Nuvopoint",
+  "description": "Discover quizzes, learning challenges and rewarding activities with Nuvopoint.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6546e8",
+  "icons": [
+    {
+      "src": "/static/images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

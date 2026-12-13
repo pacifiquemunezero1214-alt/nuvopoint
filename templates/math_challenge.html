@@ -1,0 +1,287 @@
+
+{% extends "base.html" %}
+
+{% block title %}Math Challenge | Nuvopoint{% endblock %}
+
+{% block content %}
+<style>
+.math-wrapper {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.math-card {
+    background: white;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(40, 40, 90, 0.08);
+}
+
+.math-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.math-heading h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.math-heading p {
+    color: #777;
+}
+
+.math-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.math-stat {
+    flex: 1;
+    background: #f3f0ff;
+    border-radius: 14px;
+    padding: 13px;
+    text-align: center;
+}
+
+.math-stat strong {
+    display: block;
+    font-size: 21px;
+    color: #6546e8;
+}
+
+.math-stat span {
+    font-size: 12px;
+    color: #666;
+}
+
+.math-progress {
+    height: 9px;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.math-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #6546e8, #2878f0);
+    border-radius: 20px;
+}
+
+.math-question {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    padding: 25px 10px;
+    background: #f8f7ff;
+    border-radius: 17px;
+    margin-bottom: 22px;
+    color: #29234b;
+}
+
+.math-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    border: 1px solid #e5e5ed;
+    border-radius: 13px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.math-option:hover {
+    border-color: #6546e8;
+    background: #f8f6ff;
+}
+
+.math-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #6546e8;
+}
+
+.math-option strong {
+    color: #6546e8;
+}
+
+.math-submit,
+.math-next {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(90deg, #6546e8, #2878f0);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+.math-feedback {
+    padding: 17px;
+    border-radius: 13px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.math-correct {
+    background: #e9f9f0;
+    color: #147a43;
+}
+
+.math-wrong {
+    background: #fff0f0;
+    color: #b42318;
+}
+
+.math-complete {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.math-complete h2 {
+    color: #6546e8;
+    font-size: 27px;
+}
+
+.math-explanation {
+    color: #555;
+    margin-top: 10px;
+}
+
+@media(max-width: 480px) {
+    .math-wrapper {
+        padding: 12px;
+    }
+
+    .math-card {
+        padding: 18px;
+    }
+
+    .math-question {
+        font-size: 28px;
+    }
+}
+</style>
+
+<div class="math-wrapper">
+    <div class="math-card">
+
+        <div class="math-heading">
+            <h1>🧮 Math Challenge</h1>
+            <p>Practice simple addition and subtraction every day!</p>
+        </div>
+
+        <div class="math-stats">
+            <div class="math-stat">
+                <strong>{{ daily_points }}</strong>
+                <span>Points earned today</span>
+            </div>
+
+            <div class="math-stat">
+                <strong>5</strong>
+                <span>Daily questions</span>
+            </div>
+
+            <div class="math-stat">
+                <strong>+1</strong>
+                <span>Per correct answer</span>
+            </div>
+        </div>
+
+        {% if completed %}
+
+            <div class="math-complete">
+                <h2>🎉 Challenge Completed!</h2>
+                <p>You have answered all {{ total_questions }} questions for today.</p>
+                <p>Come back tomorrow for five new questions!</p>
+                <a href="{{ url_for('dashboard') }}" class="math-next">
+                    Back to Dashboard
+                </a>
+            </div>
+
+        {% elif answered %}
+
+            <div class="math-progress">
+                <div class="math-progress-bar"
+                     style="width: {{ (question_number / total_questions * 100)|int }}%;">
+                </div>
+            </div>
+
+            <p><strong>Question {{ question_number }} of {{ total_questions }}</strong></p>
+
+            <div class="math-question">
+                {{ question.question_text }}
+            </div>
+
+            <div class="math-feedback {{ 'math-correct' if is_correct else 'math-wrong' }}">
+                <strong>{{ 'Correct!' if is_correct else 'Not quite!' }}</strong>
+                <p>{{ feedback_message }}</p>
+
+                {% if question.explanation %}
+                    <p class="math-explanation">{{ question.explanation }}</p>
+                {% endif %}
+
+                {% if points_awarded > 0 %}
+                    <strong>+{{ points_awarded }} point earned!</strong>
+                {% endif %}
+            </div>
+
+            <a href="{{ next_url }}" class="math-next">
+                Continue to Next Question →
+            </a>
+
+        {% else %}
+
+            <div class="math-progress">
+                <div class="math-progress-bar"
+                     style="width: {{ ((question_number - 1) / total_questions * 100)|int }}%;">
+                </div>
+            </div>
+
+            <p><strong>Question {{ question_number }} of {{ total_questions }}</strong></p>
+
+            <div class="math-question">
+                {{ question.question_text }}
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('submit_math_challenge_answer', assignment_id=assignment.id) }}">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                {% for letter in ['A', 'B', 'C', 'D'] %}
+                    <label class="math-option">
+                        <input type="radio"
+                               name="selected_option"
+                               value="{{ letter }}"
+                               required>
+
+                        <strong>{{ letter }}.</strong>
+
+                        <span>
+                            {{ question['option_' ~ letter|lower] }}
+                        </span>
+                    </label>
+                {% endfor %}
+
+                <button type="submit" class="math-submit">
+                    Submit Answer
+                </button>
+            </form>
+
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}
