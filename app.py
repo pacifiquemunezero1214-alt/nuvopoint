@@ -1517,6 +1517,8 @@ def robots_txt():
     content = (
         "User-agent: *\n"
         "Allow: /\n"
+        "User-agent: OAI-SearchBot\n"
+        "Allow: /\n"
         "Disallow: /dashboard\n"
         "Disallow: /compete\n"
         "Disallow: /wallet\n"
@@ -1532,13 +1534,16 @@ def service_worker():
     response.headers["Cache-Control"] = "no-cache"
     return response
 
-
 @app.route("/sitemap.xml")
 def sitemap():
     pages = [
-        "home", "about", "contact", "privacy_policy",
-        "terms", "rewards_policy", "faq"
+        "home",
+        "about",
+        "contact",
+        "privacy_policy",
+        "faq"
     ]
+
     urls = []
     for page in pages:
         urls.append(
@@ -1551,8 +1556,8 @@ def sitemap():
         + "".join(urls) +
         "</urlset>"
     )
-    return app.response_class(xml, mimetype="application/xml")
 
+    return app.response_class(xml, mimetype="application/xml")
 
 @app.after_request
 def add_security_headers(response):

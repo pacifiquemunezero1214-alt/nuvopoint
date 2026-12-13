@@ -9,10 +9,13 @@
     <div class="hero-content">
         <span class="eyebrow">WELCOME TO NUVOPOINT</span>
         <h1>Learn. Play.<br><span>Earn Points.</span></h1>
-        <p>
-            Challenge your knowledge, explore exciting activities
-            and make every learning moment count.
-        </p>
+     <p>
+    Nuvopoint is an online learning and quiz platform where you can
+    test your general knowledge, practice mathematics, solve word
+    puzzles and enjoy interactive brain games. Explore daily
+    challenges, build useful skills and earn eligible points by
+    participating in activities.
+</p>
 
         <div class="hero-actions">
             <a href="{{ url_for('signup') }}" class="btn btn-primary">Get Started</a>
@@ -38,6 +41,14 @@
 </section>
 
 <section class="features section">
+<p class="section-links">
+    Explore our
+    <a href="{{ url_for('general_knowledge') }}">General Knowledge Questions</a>,
+    <a href="{{ url_for('math_challenge') }}">Math Challenges</a>,
+    <a href="{{ url_for('word_puzzle') }}">Word Puzzles</a> and
+    <a href="{{ url_for('daily_quiz') }}">Daily Quizzes</a>
+    to practice your skills and discover new learning activities.
+</p>
     <div class="section-heading">
         <span class="eyebrow">EXPLORE NUVOPOINT</span>
         <h2>Discover ways to challenge yourself</h2>

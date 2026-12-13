@@ -4,12 +4,39 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nuvopoint">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Nuvopoint",
+  "description": "Nuvopoint is an online platform offering educational quizzes, mathematics practice, word puzzles and interactive learning activities.",
+  "url": "{{ request.url_root.rstrip('/') }}",
+  "logo": "{{ url_for('static', filename='images/favicon.svg', _external=True) }}"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Nuvopoint",
+  "url": "{{ request.url_root.rstrip('/') }}"
+}
+</script>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{% block title %}Nuvopoint - Earn Points. Unlock Rewards.{% endblock %}</title>
     <meta name="description" content="{% block description %}Discover quizzes, learning challenges and rewarding activities with Nuvopoint.{% endblock %}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nuvopoint">
+<meta property="og:title" content="{% block og_title %}Nuvopoint | Online Learning, Quizzes & Challenges{% endblock %}">
+<meta property="og:description" content="{% block og_description %}Explore online quizzes, math challenges, word puzzles and interactive learning activities on Nuvopoint.{% endblock %}">
+<meta property="og:url" content="{{ request.base_url }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{% block twitter_title %}Nuvopoint | Learn, Play & Earn Points{% endblock %}">
+<meta name="twitter:description" content="{% block twitter_description %}Explore quizzes, daily challenges and interactive learning activities on Nuvopoint.{% endblock %}">
     <meta name="theme-color" content="#6546e8">
     <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
 
